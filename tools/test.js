@@ -43,6 +43,10 @@ const dormir = (ms) => new Promise((r) => setTimeout(r, ms));
   await page.evaluateOnNewDocument(() => {
     window.__vibraciones = [];
     navigator.vibrate = (p) => { window.__vibraciones.push(p); return true; };
+    // También registra cada notificación que la página pide mostrar
+    window.__notificaciones = [];
+    const mostrar = ServiceWorkerRegistration.prototype.showNotification;
+    ServiceWorkerRegistration.prototype.showNotification = function (t, o) { window.__notificaciones.push(t); return mostrar.call(this, t, o); };
   });
   const cdp = await page.createCDPSession();
   await cdp.send("Network.enable");
@@ -57,6 +61,12 @@ const dormir = (ms) => new Promise((r) => setTimeout(r, ms));
   async function sinRed(offline) {
     await page.setOfflineMode(offline);
     await cdp.send("Network.overrideNetworkState", { offline, latency: 0, downloadThroughput: -1, uploadThroughput: -1 });
+    // El Service Worker es otro proceso: también se le corta la red (como en modo avión)
+    for (const t of browser.targets().filter((x) => x.type() === "service_worker")) {
+      if (!t.__sesion) { t.__sesion = await t.createCDPSession(); await t.__sesion.send("Network.enable"); }
+      const s = t.__sesion;
+      await s.send("Network.emulateNetworkConditions", { offline, latency: 0, downloadThroughput: -1, uploadThroughput: -1 });
+    }
     if (local && offline) { server.__p = server.address().port; server.closeAllConnections(); await new Promise((r) => server.close(r)); }
     if (local && !offline && !server.listening) server = await iniciar(server.__p);
   }
@@ -184,14 +194,15 @@ const dormir = (ms) => new Promise((r) => setTimeout(r, ms));
     await page.waitForFunction(() => !document.querySelector("#splash"), { timeout: 8000 });
     return `Ticket ${p.folio} con tabla de productos y QR (SVG)`;
   });
-  if (local) {
+  {
     await prueba("REM-04", "Datos", "Estado del pedido actualizado desde el servidor", "Pasa a \"Listo para recoger\", vibra y notifica", async () => {
-      await page.evaluate(() => { window.__vibraciones = []; });
-      await dormir(9000);
+      await page.evaluate(() => { window.__vibraciones = []; window.__notificaciones = []; });
+      await dormir(local ? 9000 : 48000);
       await page.evaluate(() => window.dispatchEvent(new Event("online")));
       await page.waitForFunction(() => document.querySelector(".order .status")?.textContent.includes("Listo"), { timeout: 15000 });
       const vib = await page.evaluate(() => window.__vibraciones);
-      const notis = await page.evaluate(async () => (await (await navigator.serviceWorker.ready).getNotifications()).map((n) => n.title));
+      await page.waitForFunction(() => window.__notificaciones.some((t) => t.includes("listo")), { timeout: 15000 });
+      const notis = await page.evaluate(() => window.__notificaciones);
       ok(vib.some((v) => Array.isArray(v)), "No vibró");
       return `Estado "Listo para recoger"; vibración ${JSON.stringify(vib.find(Array.isArray))}; notificación "${notis.find((t) => t.includes("listo"))}"`;
     });
