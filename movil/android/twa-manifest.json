@@ -1,0 +1,53 @@
+{
+  "packageId": "com.cafetech.app",
+  "host": "cafetech-app.vercel.app",
+  "name": "CafeTech",
+  "launcherName": "CafeTech",
+  "display": "standalone",
+  "orientation": "portrait",
+  "themeColor": "#4b2e1e",
+  "themeColorDark": "#4b2e1e",
+  "navigationColor": "#4b2e1e",
+  "navigationColorDark": "#4b2e1e",
+  "navigationDividerColor": "#4b2e1e",
+  "navigationDividerColorDark": "#4b2e1e",
+  "backgroundColor": "#4b2e1e",
+  "enableNotifications": true,
+  "startUrl": "/",
+  "iconUrl": "https://cafetech-app.vercel.app/icons/icon-512.png",
+  "maskableIconUrl": "https://cafetech-app.vercel.app/icons/maskable-512.png",
+  "splashScreenFadeOutDuration": 300,
+  "signingKey": {
+    "path": "./cafetech.keystore",
+    "alias": "cafetech"
+  },
+  "appVersionName": "2.0.0",
+  "appVersionCode": 2,
+  "shortcuts": [
+    {
+      "name": "Ver menú",
+      "shortName": "Ver menú",
+      "url": "https://cafetech-app.vercel.app/#menu",
+      "chosenIconUrl": "https://cafetech-app.vercel.app/icons/icon-192.png"
+    },
+    {
+      "name": "Mis pedidos",
+      "shortName": "Mis pedidos",
+      "url": "https://cafetech-app.vercel.app/#pedidos",
+      "chosenIconUrl": "https://cafetech-app.vercel.app/icons/icon-192.png"
+    }
+  ],
+  "generatorApp": "bubblewrap-cli",
+  "webManifestUrl": "https://cafetech-app.vercel.app/manifest.webmanifest",
+  "fallbackType": "customtabs",
+  "features": {},
+  "alphaDependencies": {
+    "enabled": false
+  },
+  "enableSiteSettingsShortcut": true,
+  "isChromeOSOnly": false,
+  "isMetaQuest": false,
+  "fullScopeUrl": "https://cafetech-app.vercel.app/",
+  "minSdkVersion": 24,
+  "orientationLock": false
+}

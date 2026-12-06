@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Paquete MSIX de CafeTech (Hosted Web App): la aplicación carga la PWA publicada.
+     Antes de enviarlo a Microsoft Store se reemplazan Name, Publisher y PublisherDisplayName
+     por los valores que asigna Partner Center al reservar el nombre de la aplicación. -->
+<Package
+  xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
+  xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
+  IgnorableNamespaces="uap">
+
+  <Identity Name="CafeTech.App" Publisher="CN=CafeTech" Version="2.0.0.0" ProcessorArchitecture="neutral" />
+
+  <Properties>
+    <DisplayName>CafeTech</DisplayName>
+    <PublisherDisplayName>CafeTech</PublisherDisplayName>
+    <Logo>Images\StoreLogo.png</Logo>
+    <Description>Consulta el menú de CafeTech, pide desde tu celular y recoge sin hacer fila.</Description>
+  </Properties>
+
+  <Dependencies>
+    <TargetDeviceFamily Name="Windows.Universal" MinVersion="10.0.17134.0" MaxVersionTested="10.0.26100.0" />
+  </Dependencies>
+
+  <Resources>
+    <Resource Language="es-mx" />
+  </Resources>
+
+  <Applications>
+    <Application Id="CafeTech" StartPage="https://cafetech-app.vercel.app/">
+      <uap:VisualElements
+        DisplayName="CafeTech"
+        Description="Consulta el menú de CafeTech, pide desde tu celular y recoge sin hacer fila."
+        BackgroundColor="#4b2e1e"
+        Square150x150Logo="Images\Square150x150Logo.png"
+        Square44x44Logo="Images\Square44x44Logo.png">
+        <uap:DefaultTile Wide310x150Logo="Images\Wide310x150Logo.png" Square71x71Logo="Images\SmallTile.png" Square310x310Logo="Images\LargeTile.png" ShortName="CafeTech" />
+        <uap:SplashScreen Image="Images\SplashScreen.png" BackgroundColor="#4b2e1e" />
+      </uap:VisualElements>
+      <uap:ApplicationContentUriRules>
+        <uap:Rule Match="https://cafetech-app.vercel.app/" Type="include" WindowsRuntimeAccess="none" />
+      </uap:ApplicationContentUriRules>
+    </Application>
+  </Applications>
+
+  <Capabilities>
+    <Capability Name="internetClient" />
+    <DeviceCapability Name="location" />
+    <DeviceCapability Name="webcam" />
+  </Capabilities>
+</Package>

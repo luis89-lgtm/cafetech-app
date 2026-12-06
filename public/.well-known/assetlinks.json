@@ -1,0 +1,10 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.cafetech.app",
+      "sha256_cert_fingerprints": ["5B:FC:FA:1A:D6:39:A7:C7:BA:96:9D:C7:01:21:8D:D5:4C:CB:15:67:0C:7F:1F:FF:54:4A:E1:8B:24:9D:EE:BD"]
+    }
+  }
+]

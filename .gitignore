@@ -4,3 +4,11 @@ node_modules/
 .env*
 *.docx
 ~$*
+dist/
+*.keystore
+*.jks
+*.pfx
+movil/android/app/build/
+movil/android/.gradle/
+movil/android/build/
+movil/android/local.properties
