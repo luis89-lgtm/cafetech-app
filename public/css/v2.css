@@ -1,0 +1,76 @@
+/* CafeTech v2: splash, home, perfil y vistas del servidor */
+.brand-name { font-size: 1.2rem; font-weight: 700; }
+
+/* ---------- Splash ---------- */
+.splash {
+  position: fixed; inset: 0; z-index: 100; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  background: var(--coffee); color: #fff; transition: opacity .4s ease;
+}
+.splash.oculto { opacity: 0; pointer-events: none; }
+.splash-logo { animation: latido 1.4s ease-in-out infinite; }
+.splash-nombre { font-size: 2rem; font-weight: 700; margin: 16px 0 4px; }
+.splash-lema { margin: 0 0 28px; opacity: .85; }
+.splash-barra { width: 160px; height: 4px; background: rgba(255, 255, 255, .2); border-radius: 4px; overflow: hidden; }
+.splash-barra span { display: block; width: 40%; height: 100%; background: var(--caramel); animation: barra 1.1s ease-in-out infinite; }
+.splash-estado { font-size: .85rem; opacity: .8; margin-top: 12px; }
+@keyframes latido { 50% { transform: scale(1.06); } }
+@keyframes barra { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
+
+/* ---------- Home ---------- */
+.hero h1 { font-size: 1.5rem; margin-bottom: 8px; }
+.saludo { margin: 0 0 4px; font-weight: 700; color: #f6d9b4; text-shadow: 0 1px 3px rgba(0, 0, 0, .6); }
+.promo-dia { margin-top: 16px; border-left: 6px solid var(--caramel); }
+.promo-dia h2 { font-size: 1.15rem; margin: 2px 0 4px; }
+.promo-dia p { margin: 0 0 10px; color: var(--muted); }
+.promo-dia .promo-etiqueta { font-size: .75rem; text-transform: uppercase; letter-spacing: .05em; color: var(--coffee); font-weight: 700; margin: 0; }
+.promo-dia .btn { text-decoration: none; display: inline-block; }
+.accesos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 12px; }
+.acceso { border: 0; font: inherit; text-align: left; cursor: pointer; display: flex; flex-direction: column; gap: 4px; margin: 0; padding: 12px; color: var(--text); }
+.acceso span { font-size: .8rem; color: var(--muted); }
+
+/* ---------- Menú y perfil ---------- */
+.product h3 a { color: inherit; text-decoration: none; }
+.product-link { display: block; }
+.perfil { display: flex; gap: 16px; align-items: center; }
+.avatar { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; background: var(--latte); border: 3px solid var(--latte); }
+.perfil-datos { flex: 1; display: grid; gap: 10px; }
+.perfil-datos label { display: grid; gap: 6px; font-weight: 600; font-size: .9rem; }
+.perfil-datos input { width: 100%; padding: 10px 12px; border: 1px solid #d8c6b3; border-radius: 12px; font: inherit; min-height: 44px; }
+.botones { display: flex; flex-wrap: wrap; gap: 8px; }
+.archivo { display: inline-flex; align-items: center; }
+.camara video { width: 100%; max-height: 360px; border-radius: 12px; background: #000; transform: scaleX(-1); margin-bottom: 10px; }
+.switch { display: flex; gap: 8px; align-items: center; margin-top: 12px; font-size: .9rem; }
+.switch input { width: 20px; height: 20px; }
+.info-datos { margin: 0; padding-left: 20px; line-height: 1.8; }
+.card p { margin-top: 0; }
+.order .btn-block { display: block; text-align: center; text-decoration: none; margin-top: 10px; }
+
+/* ---------- Vistas generadas en el servidor ---------- */
+.ssr { padding-bottom: 24px; }
+.ssr .topbar .btn { text-decoration: none; display: inline-flex; align-items: center; }
+.ficha { display: grid; gap: 16px; grid-template-columns: 1fr; }
+.ficha-img { width: 100%; height: auto; border-radius: var(--radius); aspect-ratio: 4 / 3; object-fit: cover; }
+.ficha-info h1 { margin: 0 0 6px; }
+.ficha-cat { text-transform: uppercase; font-size: .75rem; letter-spacing: .05em; color: var(--muted); margin: 0; }
+.ficha .btn-block { display: block; text-align: center; text-decoration: none; }
+.muted { color: var(--muted); font-size: .9rem; }
+.aviso { background: #fff0d6; color: #7a4600; padding: 8px 12px; border-radius: 10px; font-weight: 600; }
+.product.mini { text-decoration: none; color: inherit; }
+.ticket h1 { font-size: 1.3rem; margin: 0; }
+.pasos { display: flex; list-style: none; padding: 0; margin: 16px 0; gap: 6px; }
+.pasos li { flex: 1; text-align: center; font-size: .8rem; padding: 8px 4px; border-radius: 8px; background: #eee; color: #555; }
+.pasos li.hecho { background: #d7f2e1; color: #0f5130; font-weight: 700; }
+.tabla { width: 100%; border-collapse: collapse; margin: 12px 0; }
+.tabla th, .tabla td { text-align: left; padding: 6px 4px; border-bottom: 1px solid #eee; }
+.tabla tfoot td { font-weight: 700; border-bottom: 0; }
+.qr { text-align: center; margin-top: 12px; }
+.qr svg { width: 180px; height: 180px; }
+.ssr-pie { text-align: center; color: var(--muted); font-size: .8rem; padding: 12px; }
+
+@media (min-width: 768px) {
+  .ficha { grid-template-columns: 1fr 1fr; align-items: start; }
+  .tabbar { max-width: 620px; }
+}
+@media (max-width: 380px) {
+  .tab { font-size: .68rem; }
+}

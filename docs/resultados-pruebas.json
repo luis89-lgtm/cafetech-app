@@ -1,0 +1,261 @@
+{
+  "url": "http://localhost:59754/",
+  "fecha": "2026-12-06T03:21:58.589Z",
+  "navegador": "Chrome/158.0.8127.108",
+  "total": 28,
+  "aprobadas": 28,
+  "resultados": [
+    {
+      "id": "SPL-01",
+      "req": "Splash y Home",
+      "nombre": "Pantalla splash al iniciar",
+      "esperado": "Se muestra el splash con logo y estado de carga",
+      "obtenido": "Splash visible: \"CafeTech\", estado \"Menú actualizado\"",
+      "estado": "Aprobada",
+      "ms": 1639
+    },
+    {
+      "id": "SPL-02",
+      "req": "Splash y Home",
+      "nombre": "Transición a la pantalla Home",
+      "esperado": "El splash desaparece y queda activa la vista Home",
+      "obtenido": "Splash retirado; vista activa view-home; saludo \"Buenas noches\"",
+      "estado": "Aprobada",
+      "ms": 1007
+    },
+    {
+      "id": "PWA-01",
+      "req": "Splash y Home",
+      "nombre": "Manifiesto (splash del sistema)",
+      "esperado": "background_color, theme_color e íconos 192/512 válidos",
+      "obtenido": "Sin errores; background_color #4b2e1e; 3 íconos; 2 accesos directos",
+      "estado": "Aprobada",
+      "ms": 2
+    },
+    {
+      "id": "PWA-02",
+      "req": "Splash y Home",
+      "nombre": "Service Worker activo e instalable",
+      "esperado": "SW activated y 0 errores de instalabilidad",
+      "obtenido": "SW activated, instalable, 31 recursos precargados",
+      "estado": "Aprobada",
+      "ms": 38
+    },
+    {
+      "id": "CSR-01",
+      "req": "Vistas cliente/servidor",
+      "nombre": "Menú generado en el cliente",
+      "esperado": "El HTML inicial no trae productos; JavaScript genera 16 tarjetas",
+      "obtenido": "HTML del servidor: 0 productos; DOM tras JavaScript: 16",
+      "estado": "Aprobada",
+      "ms": 379
+    },
+    {
+      "id": "CSR-02",
+      "req": "Vistas cliente/servidor",
+      "nombre": "Filtros y búsqueda en el cliente",
+      "esperado": "Fríos = 4; búsqueda \"latte\" = 3",
+      "obtenido": "Fríos 4; \"latte\" 3",
+      "estado": "Aprobada",
+      "ms": 317
+    },
+    {
+      "id": "SSR-01",
+      "req": "Vistas cliente/servidor",
+      "nombre": "Ficha de producto generada en el servidor",
+      "esperado": "/producto/c03 llega con el contenido ya en el HTML",
+      "obtenido": "HTTP 200, 2554 bytes con nombre, precio y descripción",
+      "estado": "Aprobada",
+      "ms": 1448
+    },
+    {
+      "id": "SSR-02",
+      "req": "Vistas cliente/servidor",
+      "nombre": "Agregar desde la vista del servidor",
+      "esperado": "El botón de la ficha agrega el producto al carrito de la app",
+      "obtenido": "Carrito = 1, vista view-carrito",
+      "estado": "Aprobada",
+      "ms": 2101
+    },
+    {
+      "id": "SSR-03",
+      "req": "Vistas cliente/servidor",
+      "nombre": "Rutas del servidor protegidas",
+      "esperado": "Producto inexistente y ticket alterado responden 404",
+      "obtenido": "/producto/zzz → 404; /ticket/alterado → 404",
+      "estado": "Aprobada",
+      "ms": 118
+    },
+    {
+      "id": "REM-01",
+      "req": "Datos",
+      "nombre": "Menú desde el servidor (remoto)",
+      "esperado": "GET /api/menu devuelve 16 productos y la promoción del día",
+      "obtenido": "HTTP 200; 16 productos; promoción \"Pan dulce 2x1\"; origen mostrado: \"Servidor (datos remotos)\"",
+      "estado": "Aprobada",
+      "ms": 71
+    },
+    {
+      "id": "REM-02",
+      "req": "Datos",
+      "nombre": "Validación de pedidos en el servidor",
+      "esperado": "Datos inválidos responden 422 con mensaje",
+      "obtenido": "HTTP 422: \"El nombre debe tener entre 2 y 40 caracteres. Producto desconocido: zzz Cantidad inválida para zzz\"",
+      "estado": "Aprobada",
+      "ms": 380
+    },
+    {
+      "id": "LOC-01",
+      "req": "Datos",
+      "nombre": "Carrito en localStorage",
+      "esperado": "El carrito se conserva al recargar",
+      "obtenido": "localStorage = {\"c03\":1,\"c04\":2}; contador 3",
+      "estado": "Aprobada",
+      "ms": 2136
+    },
+    {
+      "id": "REM-03",
+      "req": "Datos",
+      "nombre": "Pedido enviado al servidor",
+      "esperado": "Capuchino + 2 Latte: folio CT-xxxxxx, total $148 calculado por el servidor, guardado en IndexedDB",
+      "obtenido": "Pedido CT-289610, total $148, estado \"Recibido\" en IndexedDB",
+      "estado": "Aprobada",
+      "ms": 517
+    },
+    {
+      "id": "SSR-04",
+      "req": "Vistas cliente/servidor",
+      "nombre": "Ticket con QR generado en el servidor",
+      "esperado": "La página /ticket/... incluye estado, productos y código QR",
+      "obtenido": "Ticket CT-289610 con tabla de productos y QR (SVG)",
+      "estado": "Aprobada",
+      "ms": 3046
+    },
+    {
+      "id": "REM-04",
+      "req": "Datos",
+      "nombre": "Estado del pedido actualizado desde el servidor",
+      "esperado": "Pasa a \"Listo para recoger\", vibra y notifica",
+      "obtenido": "Estado \"Listo para recoger\"; vibración [200,100,200]; notificación \"Tu pedido CT-289610 está listo\"",
+      "estado": "Aprobada",
+      "ms": 9047
+    },
+    {
+      "id": "OFF-01",
+      "req": "Datos",
+      "nombre": "Menú sin conexión desde IndexedDB",
+      "esperado": "Sin red la app carga y usa la copia local del menú",
+      "obtenido": "16 productos; origen \"Copia local del 5/12/2026, 9:21:41 p.m. (sin conexión)\"; indicador \"Sin conexión\"",
+      "estado": "Aprobada",
+      "ms": 2625
+    },
+    {
+      "id": "OFF-02",
+      "req": "Datos",
+      "nombre": "Vista del servidor disponible sin conexión",
+      "esperado": "La ficha visitada se sirve desde la caché del Service Worker",
+      "obtenido": "Sin red se mostró \"Capuchino\" desde la caché",
+      "estado": "Aprobada",
+      "ms": 2066
+    },
+    {
+      "id": "OFF-03",
+      "req": "Datos",
+      "nombre": "Pedido sin conexión en cola (IndexedDB)",
+      "esperado": "Queda como \"Pendiente de envío\"",
+      "obtenido": "1 pedido en la cola \"pendientes\"",
+      "estado": "Aprobada",
+      "ms": 358
+    },
+    {
+      "id": "OFF-04",
+      "req": "Datos",
+      "nombre": "Sincronización al reconectar",
+      "esperado": "El pedido pendiente se envía y recibe folio del servidor",
+      "obtenido": "Cola vacía; 2 pedidos con folio del servidor",
+      "estado": "Aprobada",
+      "ms": 92
+    },
+    {
+      "id": "NOT-01",
+      "req": "Notificaciones",
+      "nombre": "Permiso y notificación local",
+      "esperado": "Se concede el permiso y el SW muestra la notificación",
+      "obtenido": "Permiso \"granted\"; mostrada \"CafeTech: Así te avisaremos cuando tu pedido esté listo.\"",
+      "estado": "Aprobada",
+      "ms": 2247
+    },
+    {
+      "id": "NOT-02",
+      "req": "Notificaciones",
+      "nombre": "Suscripción Web Push (VAPID)",
+      "esperado": "pushManager.subscribe con la llave pública del servidor",
+      "obtenido": "Suscrito al servicio push fcm.googleapis.com",
+      "estado": "Aprobada",
+      "ms": 12
+    },
+    {
+      "id": "NOT-03",
+      "req": "Notificaciones",
+      "nombre": "Recepción de un mensaje push",
+      "esperado": "El evento push del SW muestra \"Tu pedido ... está listo\"",
+      "obtenido": "Push entregado al SW; notificación \"Tu pedido CT-000123 está listo\"",
+      "estado": "Aprobada",
+      "ms": 1036
+    },
+    {
+      "id": "DIS-01",
+      "req": "Dispositivo",
+      "nombre": "GPS (Geolocation API)",
+      "esperado": "Calcula la distancia a la cafetería",
+      "obtenido": "Estás a 543 m de la cafetería (precisión ±15 m). Caminando llegas en unos 7 min.",
+      "estado": "Aprobada",
+      "ms": 64
+    },
+    {
+      "id": "DIS-02",
+      "req": "Dispositivo",
+      "nombre": "Cámara (getUserMedia)",
+      "esperado": "Abre la cámara, captura la foto y la guarda en IndexedDB",
+      "obtenido": "Video 640×480; foto JPEG de 3 KB guardada como avatar",
+      "estado": "Aprobada",
+      "ms": 1448
+    },
+    {
+      "id": "DIS-03",
+      "req": "Dispositivo",
+      "nombre": "Motor de vibración (Vibration API)",
+      "esperado": "Vibra 40 ms al agregar un producto",
+      "obtenido": "navigator.vibrate(40) llamado",
+      "estado": "Aprobada",
+      "ms": 139
+    },
+    {
+      "id": "RES-01",
+      "req": "Calidad",
+      "nombre": "Diseño adaptable",
+      "esperado": "Sin desbordamiento en 360, 768 y 1366 px",
+      "obtenido": "360px OK; 768px OK; 1366px OK",
+      "estado": "Aprobada",
+      "ms": 827
+    },
+    {
+      "id": "CAL-01",
+      "req": "Calidad",
+      "nombre": "Consola sin errores",
+      "esperado": "0 errores de JavaScript",
+      "obtenido": "0 errores",
+      "estado": "Aprobada",
+      "ms": 1
+    },
+    {
+      "id": "COM-01",
+      "req": "Calidad",
+      "nombre": "Compatibilidad con Microsoft Edge",
+      "esperado": "Carga, SW activo, instalable y menú remoto",
+      "obtenido": "Edg/158.0.4370.33: SW activated, instalable, origen \"Servidor (datos remotos)\"",
+      "estado": "Aprobada",
+      "ms": 4539
+    }
+  ]
+}

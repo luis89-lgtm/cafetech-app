@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>CafeTech · Pide tu café sin filas</title>
+  <meta name="description" content="CafeTech: consulta el menú, pide desde tu celular y recoge sin hacer fila.">
+  <meta name="theme-color" content="#4b2e1e">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="CafeTech">
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="stylesheet" href="/css/v2.css">
+</head>
+<body>
+  <!-- PANTALLA SPLASH -->
+  <div id="splash" class="splash" role="status" aria-live="polite">
+    <img src="/icons/icon.svg" alt="" width="112" height="112" class="splash-logo">
+    <p class="splash-nombre">CafeTech</p>
+    <p class="splash-lema">Café de especialidad, sin filas</p>
+    <div class="splash-barra"><span></span></div>
+    <p id="splash-estado" class="splash-estado">Cargando menú…</p>
+  </div>
+
+  <header class="topbar">
+    <a class="brand" href="#home" data-go="home">
+      <img src="/icons/icon.svg" alt="" width="36" height="36">
+      <div><span class="brand-name">CafeTech</span><p class="tagline">Café de especialidad · sin filas</p></div>
+    </a>
+    <div class="top-actions">
+      <span id="net-status" class="pill pill-online" role="status" aria-live="polite">En línea</span>
+      <button id="btn-install" class="btn btn-ghost" hidden>Instalar app</button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HOME -->
+    <section id="view-home" class="view active" aria-labelledby="home-title">
+      <div class="hero">
+        <div>
+          <p id="saludo" class="saludo">Hola</p>
+          <h1 id="home-title">Tu café listo cuando llegues</h1>
+          <p>Pide desde tu celular, elige la hora de recogida y pasa directo a la barra.</p>
+          <button class="btn btn-light" data-go="menu">Ver menú</button>
+        </div>
+      </div>
+
+      <div id="promo" class="promo-dia card" hidden>
+        <p class="promo-etiqueta">Promoción de hoy</p>
+        <h2 id="promo-titulo"></h2>
+        <p id="promo-texto"></p>
+        <a id="promo-link" class="btn btn-primary btn-sm" href="#">Ver producto</a>
+      </div>
+
+      <div class="accesos">
+        <button class="acceso card" data-go="menu"><b>Menú</b><span>16 productos</span></button>
+        <button class="acceso card" data-go="pedidos"><b>Mis pedidos</b><span id="acceso-pedidos">Sin pedidos</span></button>
+        <button class="acceso card" data-go="perfil"><b>Distancia</b><span id="acceso-distancia">Ver en Perfil</span></button>
+      </div>
+
+      <h2 class="section-title">Información</h2>
+      <ul class="info">
+        <li><b>Horario:</b> lunes a sábado de 7:00 a 20:00</li>
+        <li><b>Ubicación:</b> planta baja del edificio de laboratorios</li>
+        <li><b>Origen de los datos del menú:</b> <span id="origen-datos">—</span></li>
+      </ul>
+      <p class="credits"><a href="/creditos.html">Créditos de las fotografías</a></p>
+    </section>
+
+    <!-- MENÚ (vista generada en el cliente) -->
+    <section id="view-menu" class="view" aria-labelledby="menu-title">
+      <h1 id="menu-title" class="section-title">Menú</h1>
+      <div class="toolbar">
+        <input id="search" type="search" placeholder="Buscar en el menú…" aria-label="Buscar producto">
+      </div>
+      <div id="categories" class="chips" role="tablist" aria-label="Categorías"></div>
+      <div id="product-list" class="grid"></div>
+      <p id="empty-menu" class="empty" hidden>No hay productos que coincidan con tu búsqueda.</p>
+    </section>
+
+    <!-- CARRITO -->
+    <section id="view-carrito" class="view" aria-labelledby="cart-title">
+      <h1 id="cart-title" class="section-title">Tu pedido</h1>
+      <div id="cart-items"></div>
+      <p id="empty-cart" class="empty">Tu carrito está vacío. Agrega algo del menú.</p>
+      <div id="cart-summary" class="card" hidden>
+        <div class="row"><span>Subtotal (sin IVA)</span><span id="subtotal">$0.00</span></div>
+        <div class="row"><span>IVA (16 %)</span><span id="iva">$0.00</span></div>
+        <div class="row total"><span>Total</span><span id="total">$0.00</span></div>
+        <form id="checkout" novalidate>
+          <label>Nombre de quien recoge
+            <input id="f-name" name="name" required minlength="2" maxlength="40" autocomplete="name">
+          </label>
+          <label>Hora de recogida
+            <select id="f-time" name="time" required></select>
+          </label>
+          <label>Forma de pago
+            <select id="f-pay" name="pay">
+              <option>Efectivo en caja</option>
+              <option>Tarjeta en caja</option>
+            </select>
+          </label>
+          <label>Notas (opcional)
+            <input id="f-notes" name="notes" maxlength="80" placeholder="Ej. leche deslactosada">
+          </label>
+          <p id="form-error" class="error" role="alert"></p>
+          <button type="submit" class="btn btn-primary btn-block">Confirmar pedido</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- PEDIDOS -->
+    <section id="view-pedidos" class="view" aria-labelledby="orders-title">
+      <h1 id="orders-title" class="section-title">Mis pedidos</h1>
+      <div id="orders-list"></div>
+      <p id="empty-orders" class="empty">Aún no has hecho pedidos.</p>
+    </section>
+
+    <!-- PERFIL Y DISPOSITIVO -->
+    <section id="view-perfil" class="view" aria-labelledby="perfil-title">
+      <h1 id="perfil-title" class="section-title">Perfil</h1>
+
+      <div class="card perfil">
+        <div class="avatar-wrap">
+          <img id="avatar" class="avatar" src="/icons/icon.svg" alt="Foto de perfil" width="96" height="96">
+        </div>
+        <div class="perfil-datos">
+          <label>Tu nombre
+            <input id="p-nombre" maxlength="40" autocomplete="name" placeholder="Para tus pedidos">
+          </label>
+          <div class="botones">
+            <button id="btn-camara" class="btn btn-ghost btn-sm" type="button">Tomar foto</button>
+            <label class="btn btn-ghost btn-sm archivo">Elegir imagen
+              <input id="p-archivo" type="file" accept="image/*" capture="user" hidden>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div id="camara" class="card camara" hidden>
+        <video id="video" autoplay playsinline muted></video>
+        <div class="botones">
+          <button id="btn-capturar" class="btn btn-primary btn-sm" type="button">Capturar</button>
+          <button id="btn-cerrar-camara" class="btn btn-ghost btn-sm" type="button">Cancelar</button>
+        </div>
+      </div>
+
+      <h2 class="section-title">Ubicación</h2>
+      <div class="card">
+        <p id="distancia">Calcula qué tan lejos estás de la cafetería.</p>
+        <button id="btn-ubicacion" class="btn btn-primary btn-sm" type="button">Usar mi ubicación</button>
+      </div>
+
+      <h2 class="section-title">Notificaciones</h2>
+      <div class="card">
+        <p id="notif-estado">Recibe un aviso cuando tu pedido esté listo.</p>
+        <div class="botones">
+          <button id="btn-notif" class="btn btn-primary btn-sm" type="button">Activar notificaciones</button>
+          <button id="btn-notif-prueba" class="btn btn-ghost btn-sm" type="button">Enviar prueba</button>
+        </div>
+        <label class="switch"><input id="p-vibrar" type="checkbox" checked> Vibrar al agregar productos y cuando el pedido esté listo</label>
+      </div>
+
+      <h2 class="section-title">Datos guardados</h2>
+      <div class="card">
+        <ul class="info-datos">
+          <li>Carrito: <span id="dato-carrito">0 productos</span> (localStorage)</li>
+          <li>Pedidos: <span id="dato-pedidos">0</span> (IndexedDB)</li>
+          <li>Pendientes de envío: <span id="dato-pendientes">0</span> (IndexedDB)</li>
+          <li>Menú guardado: <span id="dato-menu">—</span> (IndexedDB)</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <nav class="tabbar" aria-label="Navegación principal">
+    <button class="tab active" data-go="home"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></svg>Inicio</button>
+    <button class="tab" data-go="menu"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg>Menú</button>
+    <button class="tab" data-go="carrito"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.4 11.2a1 1 0 0 0 1 .8h9.2a1 1 0 0 0 1-.8L20 8H6.2"/><circle cx="9" cy="20" r="1.3"/><circle cx="18" cy="20" r="1.3"/></svg>Carrito <b id="cart-badge" class="badge" hidden>0</b></button>
+    <button class="tab" data-go="pedidos"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></svg>Pedidos</button>
+    <button class="tab" data-go="perfil"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Perfil</button>
+  </nav>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="/js/db.js"></script>
+  <script src="/js/dispositivo.js"></script>
+  <script src="/js/notificaciones.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>

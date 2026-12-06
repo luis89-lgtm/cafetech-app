@@ -1,0 +1,104 @@
+{
+  "c01": {
+    "titulo": "Cinnamon Bun and Americano - M&S Café, Worthing 2026-11-02.jpg",
+    "autor": "Andy Li",
+    "licencia": "CC0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Cinnamon_Bun_and_Americano_-_M%26S_Caf%C3%A9,_Worthing_2026-11-02.jpg"
+  },
+  "c02": {
+    "titulo": "Cup of espresso 02.jpg",
+    "autor": "Kritzolina",
+    "licencia": "CC BY-SA 4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Cup_of_espresso_02.jpg"
+  },
+  "c03": {
+    "titulo": "Cappuccino and cookie.jpg",
+    "autor": "TricksterWildcat",
+    "licencia": "CC BY-SA 4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Cappuccino_and_cookie.jpg"
+  },
+  "c04": {
+    "titulo": "Caffè Latte at Sainsbury's Low Hall, Chingford, London 1.jpg",
+    "autor": "Acabashi",
+    "licencia": "CC BY-SA 4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Caff%C3%A8_Latte_at_Sainsbury%27s_Low_Hall,_Chingford,_London_1.jpg"
+  },
+  "c05": {
+    "titulo": "Black Mocha - Black Mocha 2024-01-08.jpg",
+    "autor": "Andy Li",
+    "licencia": "CC0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Black_Mocha_-_Black_Mocha_2024-01-08.jpg"
+  },
+  "c06": {
+    "titulo": "Dark Hot Chocolate, San Churro Leederville, 2026 (02).jpg",
+    "autor": "Bahnfrend",
+    "licencia": "CC BY-SA 4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Dark_Hot_Chocolate,_San_Churro_Leederville,_2026_(02).jpg"
+  },
+  "f01": {
+    "titulo": "Iced coffee (Eiskaffee).jpg",
+    "autor": "Anke Klitzing",
+    "licencia": "CC BY-SA 4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Iced_coffee_(Eiskaffee).jpg"
+  },
+  "f02": {
+    "titulo": "Starbucks matcha jelly mountain frappuccino (1).jpg",
+    "autor": "Fumikas Sagisavas",
+    "licencia": "CC0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Starbucks_matcha_jelly_mountain_frappuccino_(1).jpg"
+  },
+  "f03": {
+    "titulo": "Iced latte - Trading Post Coffee Roasters 2024-06-21.jpg",
+    "autor": "Andy Li",
+    "licencia": "CC0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Iced_latte_-_Trading_Post_Coffee_Roasters_2024-06-21.jpg"
+  },
+  "f04": {
+    "titulo": "Lemonade - 27682817724.jpg",
+    "autor": "HarshLight",
+    "licencia": "CC BY 2.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Lemonade_-_27682817724.jpg"
+  },
+  "p01": {
+    "titulo": "Concha (pan dulce mexicano) 02.JPG",
+    "autor": "ProtoplasmaKid",
+    "licencia": "CC BY-SA 4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Concha_(pan_dulce_mexicano)_02.JPG"
+  },
+  "p02": {
+    "titulo": "Croissant 3.jpg",
+    "autor": "Maffeth.opiana",
+    "licencia": "CC BY-SA 4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Croissant_3.jpg"
+  },
+  "p03": {
+    "titulo": "Muffin NIH.jpg",
+    "autor": "National Cancer Institute, Renee Comet (photographer)",
+    "licencia": "Public domain",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Muffin_NIH.jpg"
+  },
+  "s01": {
+    "titulo": "Turkey club sandwich and potato chips - Cambridge, MA.jpg",
+    "autor": "Daderot",
+    "licencia": "CC0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Turkey_club_sandwich_and_potato_chips_-_Cambridge,_MA.jpg"
+  },
+  "s02": {
+    "titulo": "NCI cream cheese bagel.jpg",
+    "autor": "Renee Comet",
+    "licencia": "Public domain",
+    "fuente": "https://commons.wikimedia.org/wiki/File:NCI_cream_cheese_bagel.jpg"
+  },
+  "s03": {
+    "titulo": "Oatmeal Raisin cookie.jpg",
+    "autor": "Gaurav Dhwaj Khadka",
+    "licencia": "CC BY-SA 4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Oatmeal_Raisin_cookie.jpg"
+  },
+  "hero": {
+    "titulo": "Barista prepares espresso at coffee shop.jpg",
+    "autor": "Shixart1985",
+    "licencia": "CC BY 2.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Barista_prepares_espresso_at_coffee_shop.jpg"
+  }
+}
